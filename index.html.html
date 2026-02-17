@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Квест ИФПМ СО РАН</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#1f4037,#99f2c8);
+    margin:0;
+    padding:15px;
+    text-align:center;
+}
+.container{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+}
+input{
+    padding:10px;
+    width:80%;
+    margin-top:10px;
+}
+button{
+    padding:10px 15px;
+    margin-top:10px;
+}
+#timer{
+    font-size:20px;
+    margin-bottom:15px;
+}
+.hidden{display:none;}
+.message{margin-top:10px;font-weight:bold;}
+.hint{color:blue;margin-top:10px;}
+.error{color:red;}
+.success{color:green;}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Квест ИФПМ СО РАН</h2>
+
+<div id="startBlock">
+<input type="text" id="teamName" placeholder="Название команды">
+<br>
+<button onclick="startGame()">Старт</button>
+</div>
+
+<div id="gameBlock" class="hidden">
+<div id="timer">00:00</div>
+<div id="task"></div>
+
+<input type="text" id="codeInput" placeholder="Введите код">
+<br>
+<button onclick="submitCode()">Отправить</button>
+<br>
+<button id="hint1" class="hidden" onclick="showHint(1)">Подсказка 1</button>
+<button id="hint2" class="hidden" onclick="showHint(2)">Подсказка 2</button>
+
+<div id="message" class="message"></div>
+<div id="hintText" class="hint"></div>
+</div>
+
+</div>
+
+<script>
+
+let stage=1;
+let startTime;
+let timerInterval;
+let penalty=0;
+let stageStartTime;
+let stageProgress=0;
+
+function startGame(){
+    let name=document.getElementById("teamName").value.trim();
+    if(!name){alert("Введите название команды");return;}
+    document.getElementById("startBlock").classList.add("hidden");
+    document.getElementById("gameBlock").classList.remove("hidden");
+    startTime=Date.now();
+    stageStartTime=Date.now();
+    timerInterval=setInterval(updateTimer,1000);
+    loadStage();
+}
+
+function updateTimer(){
+    let diff=Math.floor((Date.now()-startTime)/1000)+penalty;
+    let m=Math.floor(diff/60);
+    let s=diff%60;
+    document.getElementById("timer").innerText=
+    String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');
+}
+
+function loadStage(){
+    stageStartTime=Date.now();
+    stageProgress=0;
+    document.getElementById("codeInput").value="";
+    document.getElementById("message").innerHTML="";
+    document.getElementById("hintText").innerHTML="";
+    document.getElementById("hint1").classList.add("hidden");
+    document.getElementById("hint2").classList.add("hidden");
+
+    let taskText="";
+
+    switch(stage){
+
+        case 1:
+        taskText="Задание I: В этом кабинете есть предмет... Найдите его и отправьте код.";
+        break;
+
+        case 2:
+        taskText="Задание II: Самая горячая локация... Введите 5 кодов поочередно.";
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint1").classList.remove("hidden");},300000);
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint2").classList.remove("hidden");},420000);
+        break;
+
+        case 3:
+        taskText="Задание III: Следующая локация может быть причиной оказаться в бане. Введите код.";
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint1").classList.remove("hidden");},300000);
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint2").classList.remove("hidden");},420000);
+        break;
+
+        case 4:
+        taskText="Задание IV: Ищите следующий код у динозавра.";
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint1").classList.remove("hidden");},180000);
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint2").classList.remove("hidden");},300000);
+        break;
+
+        case 5:
+        taskText="Задание V: Поговорка... Введите шифр.";
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint1").classList.remove("hidden");},300000);
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint2").classList.remove("hidden");},420000);
+        break;
+
+        case 6:
+        taskText="Задание VI: Найдите вторую горячую локацию.";
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint1").classList.remove("hidden");},300000);
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint2").classList.remove("hidden");},420000);
+        break;
+
+        case 7:
+        taskText="Задание VII: Место притяжения молодежи.";
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint1").classList.remove("hidden");},300000);
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint2").classList.remove("hidden");},420000);
+        break;
+
+        case 8:
+        taskText="Задание VIII: Где вы видели улитку?";
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint1").classList.remove("hidden");},420000);
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint2").classList.remove("hidden");},540000);
+        break;
+
+        case 9:
+        taskText="Задание IX: Локация связана с динозавром.";
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint1").classList.remove("hidden");},120000);
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint2").classList.remove("hidden");},240000);
+        break;
+
+        case 10:
+        taskText="Задание X: Композит природы... Введите кодовую цифру.";
+        setTimeout(()=>{if(stageProgress===0)document.getElementById("hint1").classList.remove("hidden");},300000);
+        break;
+    }
+
+    document.getElementById("task").innerText=taskText;
+}
+
+function showHint(n){
+    const hints={
+        2:["Ближе к центру Земли на 5 этажей.","Это баня."],
+        3:["Самые грязные работы.","Самый большой 3D принтер 5 корпуса."],
+        4:["Обратите внимание как записан текст.","Похоже на азбуку Морзе?"],
+        5:["Здание напротив с жильцами.","3 корпус, 3 этаж."],
+        6:["Корпус напротив.","Во 2 корпусе есть баня."],
+        7:["Проводятся семинары.","Коворкинг."],
+        8:["В главном корпусе.","Приемная директора."],
+        9:["Молибденовый динозаврик.","Фотографии конкурса."]
+    };
+
+    if(hints[stage]){
+        document.getElementById("hintText").innerText=hints[stage][n-1];
+    }
+}
+
+function submitCode(){
+
+    let input=document.getElementById("codeInput").value.trim();
+    let lower=input.toLowerCase();
+    document.getElementById("codeInput").value="";
+
+    function wrong(){
+        penalty+=5;
+        document.getElementById("message").innerHTML="<span class='error'>Неверный код. +5 секунд штрафа</span>";
+    }
+
+    switch(stage){
+
+        case 1:
+        if(input==="1"){stage++;loadStage();}
+        else wrong();
+        break;
+
+        case 2:
+        if(/^is[0-9]$/.test(lower)){
+            stageProgress++;
+            if(stageProgress===5){stage++;loadStage();}
+        }else wrong();
+        break;
+
+        case 3:
+        if(input==="2"){stage++;loadStage();}
+        else wrong();
+        break;
+
+        case 4:
+        if(lower==="мезо"){stage++;loadStage();}
+        else wrong();
+        break;
+
+        case 5:
+        if(input==="2026"){stage++;loadStage();}
+        else wrong();
+        break;
+
+        case 6:
+        if(lower==="баня второго корпуса"){stage++;loadStage();}
+        else wrong();
+        break;
+
+        case 7:
+        if(input==="403(2)"){stage++;loadStage();}
+        else wrong();
+        break;
+
+        case 8:
+        if(lower==="колубаев"){stage++;loadStage();}
+        else wrong();
+        break;
+
+        case 9:
+        if(lower==="фотоконкурс"){stage++;loadStage();}
+        else wrong();
+        break;
+
+        case 10:
+        if(input==="1730"){
+            clearInterval(timerInterval);
+            document.getElementById("task").innerHTML=
+            "<h3>Финиш!</h3>Ваше время: "+document.getElementById("timer").innerText+
+            "<br><br>Сделайте скриншот экрана.";
+            document.getElementById("codeInput").style.display="none";
+        }
+        else wrong();
+        break;
+    }
+}
+
+</script>
+
+</body>
+</html>
